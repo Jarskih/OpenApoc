@@ -636,7 +636,7 @@ void GameState::startGame()
 			buildingIt++;
 		}
 		counter++;
-	} while ((*buildingIt)->owner->current_relations[player] < 0 || counter >= giveUpCount);
+	} while ((*buildingIt)->owner->current_relations[player] < 0 && counter < giveUpCount);
 
 	for (auto &l : initial_aliens.at(difficulty))
 	{
