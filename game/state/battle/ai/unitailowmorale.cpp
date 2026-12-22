@@ -84,7 +84,7 @@ std::tuple<AIDecision, bool> UnitAILowMorale::think(GameState &state, BattleUnit
 						auto targetPos = state.current_battle->blockCenterPos[type][targetLB];
 						// Try 10 times to pick a valid position in that block, otherwise run to
 						// it's center
-						auto lb = state.current_battle->losBlocks[curLB];
+						auto lb = state.current_battle->losBlocks[targetLB];
 						auto &map = u.tileObject->map;
 						auto helper = BattleUnitTileHelper(map, u);
 						for (int i = 0; i < 10; i++)
