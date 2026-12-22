@@ -60,7 +60,7 @@ void DiplomaticTreatyScreen::eventOccurred(Event *e)
 	{
 		if (e->forms().RaisedBy->Name == "BUTTON_BRIBE")
 		{
-			if (bribeAmount > 0 && state->getPlayer()->balance > bribeAmount)
+			if (bribeAmount > 0 && state->getPlayer()->balance >= bribeAmount)
 			{
 				organisation->signTreatyWith(*state, state->getPlayer(), bribeAmount, false);
 				fw().stageQueueCommand({StageCmd::Command::POP});
