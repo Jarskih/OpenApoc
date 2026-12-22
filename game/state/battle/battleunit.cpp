@@ -765,7 +765,7 @@ void BattleUnit::onReachGoal(GameState &state)
 		{
 			if (u.second->visibleEnemies.find(srthis) != u.second->visibleEnemies.end())
 			{
-				enemiesThatSeenUsBefore.insert(srthis);
+				enemiesThatSeenUsBefore.insert({&state, u.first});
 			}
 		}
 	}
