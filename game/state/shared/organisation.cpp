@@ -363,24 +363,24 @@ void Organisation::setRaidMissions(GameState &state, StateRef<City> city)
 				                         sourceBuilding->currentWorkforce /
 				                         std::max(1.0f, targetGuards);
 
-				auto &raidMissionChance = rules.neutral_low_manpower;
+				const auto *raidMissionChance = &rules.neutral_low_manpower;
 				if (guardRatio > 2)
 				{
-					raidMissionChance =
-					    (militarized) ? rules.military_high_manpower : rules.neutral_high_manpower;
+					raidMissionChance = (militarized) ? &rules.military_high_manpower
+					                                  : &rules.neutral_high_manpower;
 				}
 				else if (guardRatio > 1)
 				{
 					raidMissionChance =
-					    (militarized) ? rules.military_normal : rules.neutral_normal;
+					    (militarized) ? &rules.military_normal : &rules.neutral_normal;
 				}
 				else if (militarized)
 				{
-					raidMissionChance = rules.military_low_manpower;
+					raidMissionChance = &rules.military_low_manpower;
 				}
 
 				const OrganisationRaid::Type mission =
-				    probabilityMapRandomizer(state.rng, raidMissionChance);
+				    probabilityMapRandomizer(state.rng, *raidMissionChance);
 
 				if (mission != OrganisationRaid::Type::None)
 				{
