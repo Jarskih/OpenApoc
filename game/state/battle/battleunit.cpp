@@ -1622,7 +1622,7 @@ void BattleUnit::applyDamageDirect(GameState &state, int damage, bool generateFa
 		}
 		agent->modified_stats.health -= damage;
 		agent->modified_stats.loseMorale(damage * 50 * (15 - agent->modified_stats.bravery / 10) /
-		                                 agent->current_stats.health / 100);
+		                                 agent->current_stats.health / 10);
 		eventType = (agent->modified_stats.health * 3 / agent->current_stats.health == 0) &&
 		                    !lessThanOneThird
 		                ? GameEventType::AgentBadlyInjured
