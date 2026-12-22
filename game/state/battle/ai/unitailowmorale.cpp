@@ -131,7 +131,8 @@ std::tuple<AIDecision, bool> UnitAILowMorale::think(GameState &state, BattleUnit
 						std::list<sp<BattleUnit>> victims;
 						for (auto &unit : state.current_battle->units)
 						{
-							if (unit.second->owner != u.owner)
+							if (unit.second->owner != u.owner || unit.first == u.id ||
+							    !unit.second->isConscious())
 							{
 								continue;
 							}
