@@ -3948,7 +3948,6 @@ void Cargo::refund(GameState &state, StateRef<Building> currentBuilding)
 			LogError("Bought cargo from nobody!? WTF?");
 			return;
 		}
-		originalOwner->balance -= cost * count / divisor;
 		if (destination->owner == state.getPlayer())
 		{
 			fw().pushEvent(
