@@ -884,7 +884,7 @@ void GameState::invasion()
 		return;
 	}
 	nextInvasion = gameTime.getTicks() + 24 * TICKS_PER_HOUR +
-	               randBoundsInclusive(rng, 0, (int)(72 * TICKS_PER_HOUR));
+	               randBoundsInclusive(rng, 0, (int)(48 * TICKS_PER_HOUR));
 
 	auto invadingCity = StateRef<City>{this, "CITYMAP_ALIEN"};
 	auto invadingOrg = StateRef<Organisation>{this, "ORG_ALIEN"};
