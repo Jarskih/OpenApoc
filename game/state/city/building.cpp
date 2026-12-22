@@ -110,7 +110,7 @@ void Building::updateWorkforce()
 	maximumWorkforce = countActiveTiles() * function->workersPerTile / 2;
 	if (maximumWorkforce < currentWorkforce)
 	{
-		city->populationUnemployed -= currentWorkforce - maximumWorkforce;
+		city->populationUnemployed += currentWorkforce - maximumWorkforce;
 		currentWorkforce = maximumWorkforce;
 	}
 }
