@@ -306,7 +306,7 @@ void InitialGameStateExtractor::extractOrganisations(GameState &state) const
 					    Organisation::MissionPattern::Target::Other, NeutralPlus);
 					missions.emplace_back(
 					    0, 5 * m, 11 * m, 1, 3,
-					    std::set<StateRef<VehicleType>>{{&state, "VEHICLETYPE_AIRRANS"}},
+					    std::set<StateRef<VehicleType>>{{&state, "VEHICLETYPE_AIRTRANS"}},
 					    Organisation::MissionPattern::Target::Other, NeutralPlus);
 					break;
 				// Most orgs
