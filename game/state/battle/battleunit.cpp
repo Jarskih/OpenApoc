@@ -1933,9 +1933,12 @@ bool BattleUnit::handleCollision(GameState &state, Collision &c)
 		}
 		else
 		{
-			state.current_battle->giveInterruptChanceToUnit(
-			    state, {&state, id}, {&state, id},
-			    projectile->firerUnit->agent->getReactionValue());
+			if (projectile->firerUnit)
+			{
+				state.current_battle->giveInterruptChanceToUnit(
+				    state, projectile->firerUnit, {&state, id},
+				    projectile->firerUnit->agent->getReactionValue());
+			}
 			notifyHit(position - glm::normalize(projectile->velocity) * 1.41f);
 			if (projectile->firerUnit)
 			{
