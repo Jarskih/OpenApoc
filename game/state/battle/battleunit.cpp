@@ -4972,8 +4972,8 @@ void BattleUnit::die(GameState &state, StateRef<BattleUnit> attacker, bool viole
 			continue;
 		}
 		u.second->agent->modified_stats.loseMorale(
-		    (110 - u.second->agent->modified_stats.bravery) /
-		    (100 + state.current_battle->leadershipBonus[ourOrg]) * moraleLossPenalty / 500);
+		    (110 - u.second->agent->modified_stats.bravery) * moraleLossPenalty /
+		    (5 * (100 + state.current_battle->leadershipBonus[ourOrg])));
 	}
 	// Events
 	if (owner == state.current_battle->currentPlayer)
