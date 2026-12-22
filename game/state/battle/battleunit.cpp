@@ -1207,7 +1207,7 @@ void BattleUnit::applyPsiAttack(GameState &state, BattleUnit &attacker, PsiStatu
 				if (impact)
 				{
 					changeOwner(state, attacker.owner);
-					agent->modified_stats.loseMorale(100);
+					agent->modified_stats.morale = std::max(agent->modified_stats.morale, 40);
 				}
 				break;
 			case PsiStatus::Probe:
