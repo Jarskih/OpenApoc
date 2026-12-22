@@ -1160,7 +1160,7 @@ void Agent::updateMovement(GameState &state, unsigned ticks)
 			{
 				auto dir = glm::normalize(vectorToGoal);
 				Vec3<float> newPosition = (float)(ticksToMove)*dir;
-				newPosition /= VELOCITY_SCALE_BATTLE;
+				newPosition /= VELOCITY_SCALE_CITY;
 				newPosition /= (float)TICKS_PER_UNIT_TRAVELLED_AGENT;
 				newPosition += position;
 				position = newPosition;
