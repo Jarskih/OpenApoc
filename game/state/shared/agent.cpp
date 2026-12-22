@@ -1212,7 +1212,7 @@ void Agent::trainPhysical(GameState &state, unsigned ticks)
 		}
 		if (randBoundsExclusive(state.rng, 0, 2000) >= current_stats.stamina)
 		{
-			current_stats.stamina += 20;
+			current_stats.stamina += 10;
 		}
 		if (randBoundsExclusive(state.rng, 0, 100) >= current_stats.strength)
 		{
